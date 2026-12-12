@@ -1,0 +1,14 @@
+services:
+  inventory-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: inventory-aggregator:latest
+    container_name: inventory-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - UpstreamInventoryApi__ApiKey=${UPSTREAM_API_KEY}
+    restart: unless-stopped      
+

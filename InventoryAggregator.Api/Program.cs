@@ -29,6 +29,7 @@ builder.Services.AddHttpClient<IInventoryClient, HttpInventoryClient>((sp, clien
     client.Timeout = TimeSpan.FromSeconds(15);
 });
 
+builder.Services.AddHealthChecks();
 
 builder.Services.AddControllers();
 
@@ -46,5 +47,6 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
