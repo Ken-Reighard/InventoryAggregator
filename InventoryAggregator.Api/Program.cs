@@ -1,8 +1,11 @@
+using InventoryAggregator.Api.Endpoints;
 using InventoryAggregator.Api.Models;
 using InventoryAggregator.Api.Services;
 using InventoryAggregator.Core.Interfaces;
+using InventoryAggregator.Core.Models;
 using InventoryAggregator.Core.Services;
 using Microsoft.Extensions.Options;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +34,7 @@ builder.Services.AddHttpClient<IInventoryClient, HttpInventoryClient>((sp, clien
 
 builder.Services.AddHealthChecks();
 
-builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
 
 builder.Services.AddOpenApi();
 
@@ -43,10 +46,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseExceptionHandler();
 
-app.UseAuthorization();
-
-app.MapControllers();
+app.MapInventoryEndpoints();
 app.MapHealthChecks("/health");
 
 app.Run();
